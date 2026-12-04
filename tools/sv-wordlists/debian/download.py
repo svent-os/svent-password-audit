@@ -121,6 +121,18 @@ def configure(manifest):
                         staging.chmod(0o644)
                         os.replace(staging, target)
                     records['rockyou.txt.gz'] = checksum
+                plain = root / 'rockyou.txt'
+                with tempfile.TemporaryDirectory(prefix='.svent-rockyou-', dir=root) as temporary:
+                    staging = pathlib.Path(temporary) / 'rockyou.txt'
+                    with content.extractfile(members[0]) as source, staging.open('wb') as output:
+                        shutil.copyfileobj(source, output)
+                    checksum = digest(staging)
+                    if plain.exists() and digest(plain) != checksum:
+                        raise RuntimeError('Existing rockyou.txt preserved')
+                    if not plain.exists():
+                        staging.chmod(0o644)
+                        os.replace(staging, plain)
+                    records['rockyou.txt'] = checksum
         temporary_record = state / 'managed.json.tmp'
         temporary_record.write_text(json.dumps(records, indent=2) + '\n')
         os.replace(temporary_record, record_path)
@@ -143,6 +155,9 @@ def check(manifest):
         path = root / 'rockyou.txt.gz'
         if not path.is_file() or path.is_symlink() or gz_digest(path) != records.get('rockyou.txt.gz'):
             raise RuntimeError('Rockyou checksum mismatch')
+        plain = root / 'rockyou.txt'
+        if not plain.is_file() or plain.is_symlink() or digest(plain) != records.get('rockyou.txt'):
+            raise RuntimeError('Rockyou text checksum mismatch')
     print('[+] Downloaded files verified successfully.')
 
 

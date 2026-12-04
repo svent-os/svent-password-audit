@@ -1,3 +1,10 @@
+sv-wordlists (1.1.2) unstable; urgency=medium
+
+  * Also provide /usr/share/wordlists/rockyou.txt, extracted from the SecLists
+    archive and verified, next to the compressed rockyou.txt.gz.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 08:40:00 -0500
+
 sv-wordlists (1.1.1) unstable; urgency=medium
 
   * Create a tool link in /usr/share/wordlists only when its target exists and
