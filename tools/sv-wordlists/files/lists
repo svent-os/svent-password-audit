@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
 case "${1:-}" in
--h|--help) printf "Usage: lists [--check]\nWordlists: /usr/share/wordlists\nSecLists:  /usr/share/seclists\n"; exit 0 ;;
+-h|--help) printf "Usage: lists [--check|--refresh]\nWordlists: /usr/share/wordlists\nSecLists:  /usr/share/seclists\n"; exit 0 ;;
+--refresh) [ "$(id -u)" -eq 0 ] || exec sudo "$0" --refresh; exec /usr/bin/python3 -I /usr/libexec/svent/sv-wordlists-download.py /usr/share/svent/downloads/sv-wordlists.json --configure ;;
 --check) exec /usr/bin/python3 -I /usr/libexec/svent/sv-wordlists-download.py /usr/share/svent/downloads/sv-wordlists.json --check ;;
 esac
 ls -lah /usr/share/wordlists /usr/share/seclists

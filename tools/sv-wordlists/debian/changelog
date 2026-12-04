@@ -1,3 +1,12 @@
+sv-wordlists (1.1.1) unstable; urgency=medium
+
+  * Create a tool link in /usr/share/wordlists only when its target exists and
+    remove links left dangling, so the directory no longer lists missing
+    folders.
+  * Add lists --refresh to link the folders of tools installed later.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 08:30:00 -0500
+
 sv-wordlists (1.1.0) unstable; urgency=medium
 
   * Standard Kali/Parrot layout: SecLists in /usr/share/seclists and

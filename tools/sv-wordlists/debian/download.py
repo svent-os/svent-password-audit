@@ -71,7 +71,9 @@ def configure(manifest):
                     os.replace(staging, target)
         for item in manifest.get('links', []):
             link = root / item['path']
-            if not link.exists() and not link.is_symlink():
+            if link.is_symlink() and not link.exists() and os.readlink(link) == item['target']:
+                link.unlink()
+            if pathlib.Path(item['target']).exists() and not link.exists() and not link.is_symlink():
                 link.symlink_to(item['target'])
         for item in manifest['files']:
             target = root / item['path']
