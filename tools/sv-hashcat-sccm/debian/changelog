@@ -1,3 +1,16 @@
+sv-hashcat-sccm (0.1.2) rolling; urgency=medium
+
+  * Fix compile failure under GCC 14 (Debian trixie's default): the
+    patched module files call input_tokenizer without including
+    parser.h, where hashcat declares it. Older GCC only warned about
+    the missing prototype; GCC 14 treats it as a hard error. Added
+    #include "parser.h" to module_19850.c and module_19851.c.
+  * Re-verified both modules compile cleanly with
+    -Werror=implicit-function-declaration and load correctly via
+    hashcat --module-cache-rebuild and -hh.
+
+ -- z1rov <fabian@zirov.net>  Sun, 06 Dec 2026 00:30:00 +0000
+
 sv-hashcat-sccm (0.1.1) rolling; urgency=medium
 
   * Fix postinst failure: the upstream license check in download.py

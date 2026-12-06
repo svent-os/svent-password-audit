@@ -22,12 +22,12 @@
     {
       "payload": "module_19850.c",
       "dest": "src/modules/module_19850.c",
-      "sha256": "09314e0454726161c520dd12f9d6a58ac727cd6a046a4be657330ec40b3b07d6"
+      "sha256": "d0cd4174d4ad3a6ec1ad0c0ad0199039e358c08d93d8ee4dbb88ad35d42ef502"
     },
     {
       "payload": "module_19851.c",
       "dest": "src/modules/module_19851.c",
-      "sha256": "3c2c8609c2c1f178af362707063f15323c6379bb59f0dd26dd58ff1fd4fb93f0"
+      "sha256": "80ed454b30c08475d543343842bb18dd67bf83445b1940849a10452d391aecd1"
     },
     {
       "payload": "m19850_a0-pure.cl",
@@ -60,5 +60,5 @@
       "sha256": "338cdcfe1b57288410b91f958743453ed88f05b1eaa549d9b45dd2a7a4cd133b"
     }
   ],
-  "license": "hashcat: MIT (github.com/hashcat/hashcat). SCCM module: MIT, Copyright (c) 2022 Christopher Panayi, MWR CyberSec (github.com/MWR-CyberSec/configmgr-cryptderivekey-hashcat-module, unmerged PR #5). module_19850.c/module_19851.c are that PR's files with two upstream-API compatibility fixes applied for hashcat 8.0.0's module interface (module_dictstat_disable removed; module_benchmark_cost, module_usage_notice, module_advice_notice, module_hash_hints, module_hash_recipe, module_kern_bits, module_length_sort and module_register_options added as MODULE_DEFAULT). The six .cl kernel files are unmodified."
+  "license": "hashcat: MIT (github.com/hashcat/hashcat). SCCM module: MIT, Copyright (c) 2022 Christopher Panayi, MWR CyberSec (github.com/MWR-CyberSec/configmgr-cryptderivekey-hashcat-module, unmerged PR #5). module_19850.c/module_19851.c are that PR's files with upstream-API compatibility fixes applied for hashcat 8.0.0's module interface (module_dictstat_disable removed; module_benchmark_cost, module_usage_notice, module_advice_notice, module_hash_hints, module_hash_recipe, module_kern_bits, module_length_sort and module_register_options added as MODULE_DEFAULT; include of parser.h added for the input_tokenizer declaration). The six .cl kernel files are unmodified."
 }

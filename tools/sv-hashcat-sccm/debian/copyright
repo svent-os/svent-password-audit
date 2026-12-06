@@ -12,13 +12,14 @@ Files: files/module_19850.c files/module_19851.c
 Copyright: 2022 Christopher Panayi, MWR CyberSec
 Comment: Taken from the unmerged pull request #5 of
  https://github.com/MWR-CyberSec/configmgr-cryptderivekey-hashcat-module
- The two .c files carry two small compatibility fixes applied by this
+ The two .c files carry small compatibility fixes applied by this
  package (removing module_dictstat_disable, which hashcat 8.0.0 no
- longer has, and adding module_benchmark_cost, module_usage_notice,
+ longer has; adding module_benchmark_cost, module_usage_notice,
  module_advice_notice, module_hash_hints, module_hash_recipe,
  module_kern_bits, module_length_sort and module_register_options,
- which hashcat 8.0.0 now requires) so the module loads cleanly against
- that version. The .cl kernel files are unmodified. See
+ which hashcat 8.0.0 now requires; and including parser.h, which
+ declares input_tokenizer) so the module compiles and loads cleanly
+ against that version. The .cl kernel files are unmodified. See
  files/LICENSE-sccm-module for the full upstream license text.
 License: Expat
 
