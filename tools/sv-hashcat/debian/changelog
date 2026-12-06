@@ -1,3 +1,16 @@
+sv-hashcat (0.2.1) unstable; urgency=medium
+
+  * Have the hashcat wrapper create $HOME/.hashcat before exec'ing the
+    binary. The portable upstream release writes its session/pid lock
+    files next to the binary itself instead of using XDG paths, which
+    failed for any non-root user against the shared, root-owned
+    /opt/sv-hashcat install. Hashcat honors an existing $HOME/.hashcat
+    as the profile folder unconditionally, so this redirects session,
+    potfile and kernel-cache files there without loosening permissions
+    on the installed binary or OpenCL kernels.
+
+ -- z1rov <fabian@zirov.net>  Sat, 05 Dec 2026 23:35:00 -0500
+
 sv-hashcat (0.2.0) unstable; urgency=medium
 
   * Stop depending on Debian's hashcat package and instead download the

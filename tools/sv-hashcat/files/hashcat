@@ -5,4 +5,7 @@ if [ ! -x "$binary" ]; then
     printf '[-] hashcat is unavailable. Reinstall sv-hashcat to complete the verified download.\n' >&2
     exit 1
 fi
+if [ -n "${HOME:-}" ]; then
+    mkdir -p "$HOME/.hashcat/sessions" "$HOME/.hashcat/kernels" 2>/dev/null || true
+fi
 exec "$binary" "$@"
