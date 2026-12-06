@@ -1,3 +1,13 @@
+sv-hashcat-sccm (0.1.1) rolling; urgency=medium
+
+  * Fix postinst failure: the upstream license check in download.py
+    assumed a root-level LICENSE file, which hashcat does not have
+    (its license lives at docs/license.txt). The repository's license
+    file path is now a configurable "license_file" field in
+    downloads.json rather than a hardcoded name.
+
+ -- z1rov <fabian@zirov.net>  Sun, 06 Dec 2026 00:20:00 +0000
+
 sv-hashcat-sccm (0.1.0) rolling; urgency=medium
 
   * Initial release.

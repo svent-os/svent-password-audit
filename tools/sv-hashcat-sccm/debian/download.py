@@ -23,14 +23,14 @@ def command(arguments, cwd=None):
     return subprocess.check_output(arguments, text=True, cwd=cwd).strip()
 
 
-def clone_pinned(url, commit, destination):
+def clone_pinned(url, commit, destination, license_file):
     subprocess.run(['git', 'init', '-q', str(destination)], check=True)
     subprocess.run(['git', '-C', str(destination), 'remote', 'add', 'origin', url], check=True)
     subprocess.run(['git', '-C', str(destination), 'fetch', '--depth', '1', 'origin', commit], check=True)
     subprocess.run(['git', '-C', str(destination), 'checkout', '-q', '--detach', 'FETCH_HEAD'], check=True)
     if command(['git', '-C', str(destination), 'rev-parse', 'HEAD']) != commit:
         raise RuntimeError('Repository commit mismatch: ' + url)
-    if not (destination / 'LICENSE').is_file():
+    if not (destination / license_file).is_file():
         raise RuntimeError('Upstream license missing: ' + url)
 
 
@@ -53,7 +53,7 @@ def configure(manifest):
         else:
             with tempfile.TemporaryDirectory(prefix='.svent-build-', dir=root) as temporary:
                 staging = pathlib.Path(temporary) / 'hashcat'
-                clone_pinned(build['repository'], build['commit'], staging)
+                clone_pinned(build['repository'], build['commit'], staging, build['license_file'])
                 for item in manifest['module_files']:
                     payload = payload_dir / item['payload']
                     if digest(payload) != item['sha256']:

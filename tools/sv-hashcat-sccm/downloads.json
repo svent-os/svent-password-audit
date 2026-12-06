@@ -6,6 +6,7 @@
     "version": "8.0.0-sccm1",
     "repository": "https://github.com/hashcat/hashcat.git",
     "commit": "6a7e3b5a96abcd6373c2e4112bc358abb24dc538",
+    "license_file": "docs/license.txt",
     "executables": [
       "hashcat"
     ],
