@@ -1,0 +1,10 @@
+catalog.d/hashcat-sccm.json usr/share/svent/catalog.d/
+files/hashcat-sccm usr/bin/
+files/module_19850.c usr/share/svent/downloads/sv-hashcat-sccm/
+files/module_19851.c usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19850_a0-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19850_a1-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19850_a3-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19851_a0-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19851_a1-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/
+files/m19851_a3-pure.cl usr/share/svent/downloads/sv-hashcat-sccm/

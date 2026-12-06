@@ -1,0 +1,49 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sv-hashcat-sccm
+
+Files: debian/* catalog.d/* *.json
+Copyright: 2026 z1rov <fabian@zirov.net>
+License: GPL-3.0-or-later
+ On Debian systems the complete license is in /usr/share/common-licenses/GPL-3.
+
+Files: files/module_19850.c files/module_19851.c
+ files/m19850_a0-pure.cl files/m19850_a1-pure.cl files/m19850_a3-pure.cl
+ files/m19851_a0-pure.cl files/m19851_a1-pure.cl files/m19851_a3-pure.cl
+Copyright: 2022 Christopher Panayi, MWR CyberSec
+Comment: Taken from the unmerged pull request #5 of
+ https://github.com/MWR-CyberSec/configmgr-cryptderivekey-hashcat-module
+ The two .c files carry two small compatibility fixes applied by this
+ package (removing module_dictstat_disable, which hashcat 8.0.0 no
+ longer has, and adding module_benchmark_cost, module_usage_notice,
+ module_advice_notice, module_hash_hints, module_hash_recipe,
+ module_kern_bits, module_length_sort and module_register_options,
+ which hashcat 8.0.0 now requires) so the module loads cleanly against
+ that version. The .cl kernel files are unmodified. See
+ files/LICENSE-sccm-module for the full upstream license text.
+License: Expat
+
+Files: *
+Copyright: 2024 Jens Steube
+Comment: hashcat itself (github.com/hashcat/hashcat) is built from
+ source at postinst time, pinned by commit, and is not redistributed
+ inside this package.
+License: Expat
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in all
+ copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.

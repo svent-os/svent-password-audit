@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+binary=/opt/sv-hashcat-sccm/current/hashcat
+if [ ! -x "$binary" ]; then
+    printf '[-] hashcat-sccm is unavailable. Reinstall sv-hashcat-sccm to complete the verified build.\n' >&2
+    exit 1
+fi
+exec "$binary" "$@"

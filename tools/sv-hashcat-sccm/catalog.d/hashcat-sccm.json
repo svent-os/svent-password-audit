@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "hashcat-sccm",
+  "group": "password-audit",
+  "description": "hashcat built from source with the unofficial ConfigMgr/SCCM CryptDeriveKey module (modes 19850, 19851)",
+  "packaging": "svent",
+  "package": "sv-hashcat-sccm",
+  "executables": [
+    "hashcat-sccm"
+  ],
+  "official_source": "https://github.com/hashcat/hashcat",
+  "version_policy": "svent-packaged",
+  "functional_test": [
+    "hashcat-sccm",
+    "--version"
+  ],
+  "functional_test_any_exit": true,
+  "isolation": {
+    "kind": "compiled-from-source",
+    "prefix": "/opt/sv-hashcat-sccm"
+  }
+}

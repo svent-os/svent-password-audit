@@ -1,0 +1,17 @@
+Source: sv-hashcat-sccm
+Section: admin
+Priority: optional
+Maintainer: z1rov <fabian@zirov.net>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: sv-hashcat-sccm
+Architecture: all
+Depends: svent-core (>= 0.4.4), python3, ca-certificates, git, build-essential, pocl-opencl-icd | opencl-icd, ${misc:Depends}
+Description: Svent password audit tool: hashcat with the unofficial SCCM module
+ Builds hashcat from source with the unmerged community module for
+ ConfigMgr/SCCM CryptDeriveKey encrypted media variable files
+ (hash-modes 19850 and 19851), kept as a separate, explicitly
+ installed tool since it compiles on first configure instead of
+ downloading a prebuilt binary.

@@ -1,0 +1,24 @@
+sv-hashcat-sccm (0.1.0) rolling; urgency=medium
+
+  * Initial release.
+  * Builds hashcat from source, pinned at upstream commit
+    6a7e3b5a96abcd6373c2e4112bc358abb24dc538, with the unofficial
+    ConfigMgr/SCCM CryptDeriveKey module (hash-modes 19850 and 19851)
+    from the unmerged pull request #5 of
+    github.com/MWR-CyberSec/configmgr-cryptderivekey-hashcat-module
+    (commit f99cf08ffe98a2eaaf2365dbebcab4d245cc5943) applied on top.
+  * Shipped as a separate package from sv-hashcat so that installing
+    the official binary does not require a compiler, and so that
+    svent-password-audit does not pull in a source build by default.
+  * The two patched module source files fix compile errors against
+    hashcat 8.0.0's module_ctx_t: module_dictstat_disable no longer
+    exists and was removed, and module_benchmark_cost,
+    module_usage_notice, module_advice_notice, module_hash_hints,
+    module_hash_recipe, module_kern_bits, module_length_sort and
+    module_register_options are now required and were added as
+    MODULE_DEFAULT. The six OpenCL kernel files are unmodified
+    upstream.
+  * Installed directory is sticky-bit (01777), matching sv-hashcat,
+    so the binary runs correctly for non-root users.
+
+ -- z1rov <fabian@zirov.net>  Sun, 06 Dec 2026 00:00:00 +0000

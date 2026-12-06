@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if [ "$1" = configure ]; then
+    printf '[*] Building hashcat from source with the SCCM module, this can take several minutes...\n'
+    /usr/bin/python3 -I /usr/libexec/svent/sv-hashcat-sccm-download.py /usr/share/svent/downloads/sv-hashcat-sccm.json --configure
+fi
+#DEBHELPER#

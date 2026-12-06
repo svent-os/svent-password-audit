@@ -1,0 +1,7 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -D -m644 downloads.json debian/sv-hashcat-sccm/usr/share/svent/downloads/sv-hashcat-sccm.json
+	install -D -m644 debian/download.py debian/sv-hashcat-sccm/usr/libexec/svent/sv-hashcat-sccm-download.py
