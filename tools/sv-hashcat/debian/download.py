@@ -71,6 +71,7 @@ def configure(manifest):
                         raise RuntimeError('Missing executable in archive: ' + name)
                     executable.chmod(executable.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
                 os.replace(source, target)
+        target.chmod(0o1777)
         current = root / 'current'
         temporary_link = root / '.current.tmp'
         if temporary_link.is_symlink() or temporary_link.exists():

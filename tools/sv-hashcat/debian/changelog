@@ -1,3 +1,16 @@
+sv-hashcat (0.2.2) unstable; urgency=medium
+
+  * Creating $HOME/.hashcat in the wrapper (0.2.1) did not help: the
+    prebuilt portable release ignores it and always writes its
+    usage/session/potfile lock files directly inside its own install
+    folder, unlike the FHS-aware behavior of a source build with
+    "make install". Make the installed version directory itself
+    mode 1777 (sticky, like /tmp) instead, so any user can create
+    those lock files there while the binary, OpenCL kernels and
+    modules stay root-owned and unmodifiable by non-root users.
+
+ -- z1rov <fabian@zirov.net>  Sat, 05 Dec 2026 23:55:00 -0500
+
 sv-hashcat (0.2.1) unstable; urgency=medium
 
   * Have the hashcat wrapper create $HOME/.hashcat before exec'ing the
