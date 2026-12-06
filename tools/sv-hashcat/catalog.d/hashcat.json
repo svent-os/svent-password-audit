@@ -3,19 +3,20 @@
   "name": "hashcat",
   "group": "password-audit",
   "description": "Advanced GPU/CPU password recovery",
-  "packaging": "debian",
+  "packaging": "svent",
   "package": "sv-hashcat",
   "executables": [
     "hashcat"
   ],
-  "official_source": "https://hashcat.net/hashcat",
-  "version_policy": "follow-debian-testing",
+  "official_source": "https://github.com/hashcat/hashcat",
+  "version_policy": "svent-packaged",
   "functional_test": [
     "hashcat",
     "--version"
   ],
   "functional_test_any_exit": true,
   "isolation": {
-    "kind": "system-apt"
+    "kind": "downloaded-binary",
+    "prefix": "/opt/sv-hashcat"
   }
 }

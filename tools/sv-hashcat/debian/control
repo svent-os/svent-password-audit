@@ -8,6 +8,8 @@ Rules-Requires-Root: no
 
 Package: sv-hashcat
 Architecture: all
-Depends: svent-core (>= 0.4.4), hashcat, pocl-opencl-icd | opencl-icd, ${misc:Depends}
+Depends: svent-core (>= 0.4.4), python3, ca-certificates, 7zip, pocl-opencl-icd | opencl-icd, ${misc:Depends}
+Conflicts: hashcat
+Replaces: hashcat
 Description: Svent password audit tool: hashcat
  Registers the native command in the Svent password audit catalog.

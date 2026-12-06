@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "package": "sv-hashcat",
+  "root": "/opt/sv-hashcat",
+  "archive": {
+    "version": "8.0.0",
+    "url": "https://github.com/hashcat/hashcat/releases/download/v8.0.0/hashcat-8.0.0.7z",
+    "sha256": "9fa86e1bfd5dd898d3c83aa38a67b08db1ba5d2f5252dffa2af44a8c62585f49",
+    "size": 20350217,
+    "executables": [
+      "hashcat.bin"
+    ]
+  },
+  "license": "MIT; official binaries redistributed verbatim from the hashcat GitHub releases, pinned by sha256."
+}

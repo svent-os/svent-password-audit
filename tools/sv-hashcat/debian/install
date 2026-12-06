@@ -1,1 +1,2 @@
 catalog.d/hashcat.json usr/share/svent/catalog.d/
+files/hashcat usr/bin/

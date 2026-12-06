@@ -1,3 +1,13 @@
+sv-hashcat (0.2.0) unstable; urgency=medium
+
+  * Stop depending on Debian's hashcat package and instead download the
+    official upstream binary release (v8.0.0) from GitHub, pinned by
+    sha256. Debian testing was shipping v6.2.6, two major versions
+    behind upstream and missing many newer hash-modes. Conflicts/Replaces
+    the Debian hashcat package to avoid a /usr/bin/hashcat file clash.
+
+ -- z1rov <fabian@zirov.net>  Sat, 05 Dec 2026 23:30:00 -0500
+
 sv-hashcat (0.1.1) unstable; urgency=medium
 
   * Validate native commands, dependencies and complete group installation.
